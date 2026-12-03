@@ -1,0 +1,19 @@
+#Force HTTPS
+RewriteEngine on
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://www.meetresults.ca/$1 [L,R=301]
+
+#<FilesMatch "\.(?i:pdf)$">
+#  Header set Content-Disposition inline
+#</FilesMatch>
+
+#RewriteCond %{HTTP_HOST} ^meetresults.ca [NC]
+#RewriteRule ^(.*)$ http://www.meetresults.ca/$1 [L,R=301,NC]
+
+#RewriteCond %{HTTP_HOST} ^meetresults.ca [NC]
+#RewriteRule ^(.*)$ https://www.meetresults.ca/$1 [L,R=301,NC]
+
+#Alternate default index pages
+DirectoryIndex index.php index.html index.htm
+
+
